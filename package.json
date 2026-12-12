@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-alternating-current-and-rms",
+  "version": "1.0.0",
+  "description": "Alternating current in Arabic: peak and rms values, the period from the frequency, the instantaneous value, real apparent and reactive power, and the energy used",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["physics", "alternating current", "rms", "power factor", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
