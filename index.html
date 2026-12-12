@@ -127,13 +127,14 @@
   كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
 </footer>
 
-<script src="lib.js?v=20261212"></script>
+<script src="lib.js?v=20261212c"></script>
 <script>
 (function () {
   function $(id) { return document.getElementById(id); }
   function iso(t) { return '\u2066' + t + '\u2069'; }
   function fmt(v) {
     if (Object.is(v, -0)) v = 0;
+    if (Math.abs(v) < 1e-9) return '0';
     if (v !== 0 && (Math.abs(v) >= 1e6 || Math.abs(v) < 1e-3)) return v.toExponential(3);
     return String(Number(v.toPrecision(5)));
   }
