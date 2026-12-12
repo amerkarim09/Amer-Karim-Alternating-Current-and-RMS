@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر كريم · التيار المتردد والقيمة الفعالة</title>
+<meta name="description" content="التيار المتردد: أقصى قيمة والقيمة الفعالة، والدورة من التردد، والقيمة اللحظية، والقدرات الثلاث، والطاقة المستهلكة.">
+<meta name="author" content="Amer Karim">
+<style>
+  :root { --ink:#4b3d57; --dim:#8d7f99; --pink:#c2648f; --lilac:#9b7ad0; --line:rgba(196,160,205,.32); --glass:rgba(255,255,255,.62); }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; color:var(--ink); line-height:1.75;
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    background:
+      radial-gradient(760px 520px at 88% -8%, #fbe0ee 0%, rgba(251,224,238,0) 62%),
+      radial-gradient(680px 520px at 6% 12%, #e6dcfb 0%, rgba(230,220,251,0) 60%),
+      radial-gradient(900px 700px at 50% 108%, #e3f0fd 0%, rgba(227,240,253,0) 65%),
+      linear-gradient(180deg, #fffafd 0%, #f8f3fe 52%, #f4f8ff 100%);
+    background-attachment:fixed;
+  }
+  header { max-width:860px; margin:0 auto; padding:44px 20px 6px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:26px; font-weight:600; }
+  h1 span { color:var(--pink); }
+  .sub { margin:0 auto; max-width:660px; color:var(--dim); font-size:14.5px; }
+  main { max-width:860px; margin:0 auto; padding:8px 20px 40px; }
+  .card, .pick {
+    background:var(--glass); border:1px solid rgba(255,255,255,.9); border-radius:22px;
+    padding:20px 22px; margin:18px 0; box-shadow:0 12px 34px rgba(150,116,176,.13);
+    backdrop-filter:blur(14px) saturate(1.15); -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  }
+  .pick { display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; margin-bottom:6px; }
+  .pick strong { font-weight:600; font-size:15px; }
+  .card h2 { margin:0 0 2px; font-size:18px; font-weight:600; }
+  .card p.hint { margin:0 0 14px; color:var(--dim); font-size:13.5px; }
+  input[type=number] {
+    font-family:"Cascadia Mono", Consolas, "Courier New", monospace; font-size:15px; color:var(--ink);
+    background:rgba(255,255,255,.85); border:1px solid var(--line); border-radius:14px;
+    padding:9px 12px; width:104px; direction:ltr; text-align:left;
+  }
+  input[type=number]:focus { outline:2px solid rgba(194,100,143,.35); outline-offset:1px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+  .field { display:flex; align-items:center; gap:7px; font-size:14px; }
+  .ltr { direction:ltr; unicode-bidi:isolate; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .out { display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px; }
+  @media (min-width:660px) { .out.two { grid-template-columns:1fr 1fr; } .out.three { grid-template-columns:1fr 1fr 1fr; } }
+  .cell { background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .cell .k { color:var(--dim); font-size:12.5px; }
+  .cell .v { font-size:17px; color:#5d4b6b; direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .cell .v b { color:var(--pink); font-weight:600; }
+  .msg { min-height:20px; font-size:13.5px; margin-top:10px; }
+  .msg.bad { color:#c2517a; }
+  .msg.good { color:#6f8f76; }
+  footer { max-width:860px; margin:0 auto; padding:0 20px 44px; color:var(--dim); font-size:12.5px; text-align:center; }
+  @media (max-width:520px) { h1 { font-size:21px; } .card, .pick { padding:16px; border-radius:18px; } input[type=number] { width:88px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>عامر كريم <span>· التيار المتردد والقيمة الفعالة</span></h1>
+  <p class="sub">أربع حاسبات للحاجة اللي بتفرق في التيار المتردد: أقصى قيمة والقيمة الفعالة، والدورة من التردد، والقيمة اللحظية، والقدرة الحقيقية والظاهرية، والطاقة المستهلكة.</p>
+</header>
+
+<main>
+  <section class="pick">
+    <strong>المصدر</strong>
+    <span class="field"><label for="vp">أقصى جهد (V)</label><input type="number" id="vp" value="325" step="5"></span>
+    <span class="field"><label for="ip">أقصى تيار (A)</label><input type="number" id="ip" value="7.07" step="0.5"></span>
+    <span class="field"><label for="f">التردد (Hz)</label><input type="number" id="f" value="50" step="1"></span>
+  </section>
+
+  <section class="card">
+    <h2>١. أقصى قيمة والقيمة الفعالة</h2>
+    <p class="hint"><span class="ltr">V_rms = V_peak/√2</span>، ونفس الشيء للتيار. القيمة الفعالة هي اللي بيدّي نفس القدرة في مقاومة.</p>
+    <div class="out three">
+      <div class="cell"><div class="k">الجهد الفعال (V)</div><div class="v" id="vrmsOut">-</div></div>
+      <div class="cell"><div class="k">التيار الفعال (A)</div><div class="v" id="irmsOut">-</div></div>
+      <div class="cell"><div class="k">الدورة (ms)</div><div class="v" id="periodOut">-</div></div>
+    </div>
+    <div class="msg" id="note1"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢. القدرات الثلاث</h2>
+    <p class="hint"><span class="ltr">S = V_rms I_rms</span>، و <span class="ltr">P = S cos φ</span>، و <span class="ltr">Q = S sin φ</span>.</p>
+    <div class="row">
+      <span class="field"><label for="pf">معامل القدرة</label><input type="number" id="pf" value="0.9" step="0.05"></span>
+    </div>
+    <div class="out three">
+      <div class="cell"><div class="k">القدرة الحقيقية (W)</div><div class="v" id="pOut">-</div></div>
+      <div class="cell"><div class="k">القدرة الظاهرية (VA)</div><div class="v" id="sOut">-</div></div>
+      <div class="cell"><div class="k">القدرة غير الفعالة (var)</div><div class="v" id="qOut">-</div></div>
+    </div>
+    <div class="msg" id="note2"></div>
+  </section>
+
+  <section class="card">
+    <h2>٣. القيمة اللحظية</h2>
+    <p class="hint"><span class="ltr">v = V_peak sin(2πft)</span>: القيمة بتتغير مع الزمن، والموجب والسالب معناهم اتجاه مختلف.</p>
+    <div class="row">
+      <span class="field"><label for="t">الزمن (ms)</label><input type="number" id="t" value="5" step="1"></span>
+    </div>
+    <div class="out three">
+      <div class="cell"><div class="k">الجهد اللحظي (V)</div><div class="v" id="vInstOut">-</div></div>
+      <div class="cell"><div class="k">الزاوية (درجة)</div><div class="v" id="angOut">-</div></div>
+      <div class="cell"><div class="k">موضعها في الدورة</div><div class="v" id="fracOut">-</div></div>
+    </div>
+    <div class="msg" id="note3"></div>
+  </section>
+
+  <section class="card">
+    <h2>٤. الطاقة والمقاومة</h2>
+    <p class="hint">الطاقة بالكيلووات ساعة من القدرة الحقيقية، والمقاومة المكافئة من القيمتين الفعالتين.</p>
+    <div class="row">
+      <span class="field"><label for="hours">عدد الساعات</label><input type="number" id="hours" value="4" step="1"></span>
+    </div>
+    <div class="out three">
+      <div class="cell"><div class="k">الطاقة (kWh)</div><div class="v" id="kwhOut">-</div></div>
+      <div class="cell"><div class="k">المقاومة المكافئة (Ω)</div><div class="v" id="rOut">-</div></div>
+      <div class="cell"><div class="k">الجهد الفعال (V)</div><div class="v" id="vrms2Out">-</div></div>
+    </div>
+    <div class="msg" id="note4"></div>
+  </section>
+</main>
+
+<footer>
+  كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
+</footer>
+
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function iso(t) { return '\u2066' + t + '\u2069'; }
+  function fmt(v) {
+    if (Object.is(v, -0)) v = 0;
+    if (v !== 0 && (Math.abs(v) >= 1e6 || Math.abs(v) < 1e-3)) return v.toExponential(3);
+    return String(Number(v.toPrecision(5)));
+  }
+  function bad(ids, msgId, err) {
+    ids.forEach(function (id) { $(id).textContent = '-'; });
+    var n = $(msgId); n.textContent = err.message; n.className = 'msg bad';
+  }
+  function good(msgId, text) { var n = $(msgId); n.textContent = text; n.className = 'msg good'; }
+
+  function runRms() {
+    try {
+      var r = AC.rms(Number($('vp').value), Number($('ip').value));
+      var t = AC.timing(Number($('f').value));
+      $('vrmsOut').innerHTML = '<b>' + fmt(r.voltageRms) + '</b>';
+      $('irmsOut').textContent = fmt(r.currentRms);
+      $('periodOut').textContent = fmt(t.periodMs);
+      good('note1', 'من ' + iso(fmt(r.peakVoltage) + ' V') + ' أقصى تطلع القيمة الفعالة ' + iso(fmt(r.voltageRms) + ' V') + '، والدورة ' + iso(fmt(t.periodMs) + ' ms') + '.');
+    } catch (e) { bad(['vrmsOut', 'irmsOut', 'periodOut'], 'note1', e); }
+  }
+
+  function runPower() {
+    try {
+      var r = AC.rms(Number($('vp').value), Number($('ip').value));
+      var p = AC.power(r.voltageRms, r.currentRms, Number($('pf').value));
+      $('pOut').innerHTML = '<b>' + fmt(p.realW) + '</b>';
+      $('sOut').textContent = fmt(p.apparentVa);
+      $('qOut').textContent = fmt(p.reactiveVar);
+      good('note2', 'القدرة الظاهرية ' + iso(fmt(p.apparentVa) + ' VA') + '، واللي بيتحول شغل ' + iso(fmt(p.realW) + ' W') + ' بمعامل قدرة ' + iso(fmt(p.powerFactor)) + '.');
+    } catch (e) { bad(['pOut', 'sOut', 'qOut'], 'note2', e); }
+  }
+
+  function runInstant() {
+    try {
+      var i = AC.instant(Number($('vp').value), Number($('f').value), Number($('t').value) / 1000);
+      $('vInstOut').innerHTML = '<b>' + fmt(i.voltage) + '</b>';
+      $('angOut').textContent = fmt(i.angleRad * 180 / Math.PI);
+      $('fracOut').textContent = fmt(i.fractionOfCycle);
+      good('note3', 'بعد ' + iso(fmt(Number($('t').value)) + ' ms') + ' الجهد ' + iso(fmt(i.voltage) + ' V') + '، والزاوية ' + iso(fmt(i.angleRad * 180 / Math.PI) + '°') + '.');
+    } catch (e) { bad(['vInstOut', 'angOut', 'fracOut'], 'note3', e); }
+  }
+
+  function runEnergy() {
+    try {
+      var r = AC.rms(Number($('vp').value), Number($('ip').value));
+      var p = AC.power(r.voltageRms, r.currentRms, Number($('pf').value));
+      var en = AC.energy(p.realW, Number($('hours').value));
+      var eq = AC.equivalentResistance(r.voltageRms, r.currentRms);
+      $('kwhOut').innerHTML = '<b>' + fmt(en.kwh) + '</b>';
+      $('rOut').textContent = fmt(eq.resistanceOhm);
+      $('vrms2Out').textContent = fmt(r.voltageRms);
+      good('note4', 'في ' + iso(fmt(Number($('hours').value)) + ' h') + ' بياخد ' + iso(fmt(en.kwh) + ' kWh') + '، والمقاومة المكافئة ' + iso(fmt(eq.resistanceOhm) + ' Ω') + '.');
+    } catch (e) { bad(['kwhOut', 'rOut', 'vrms2Out'], 'note4', e); }
+  }
+
+  function all() { runRms(); runPower(); runInstant(); runEnergy(); }
+  ['vp', 'ip', 'f', 'pf', 't', 'hours'].forEach(function (id) { $(id).addEventListener('input', all); });
+  all();
+})();
+</script>
+</body>
+</html>
